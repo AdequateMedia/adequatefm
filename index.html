@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Untitled Project</title><meta name="title" content="Untitled Project"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adequate FM</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a2a4f, #2a5298);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 252px;
+            filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
+        }
+
+        .player-container {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 15px;
+            width: 100%;
+            max-width: 300px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .player-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .radio-logo-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .radio-logo-btn img {
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+            transition: all 0.3s;
+        }
+
+        .radio-logo-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+
+        .radio-logo-btn.playing {
+            border-color: #2ed573;
+            box-shadow: 0 0 15px rgba(46,213,115,0.5);
+        }
+
+        .radio-logo-btn.playing::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            border: 2px solid #2ed573;
+            animation: pulse 2s infinite;
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 600;
+            gap: 8px;
+        }
+
+        .blink-light {
+            width: 8px;
+            height: 8px;
+            background: #ff4757;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+            box-shadow: 0 0 5px #ff4757;
+        }
+
+        .station-info {
+            font-size: 11px;
+            opacity: 0.8;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .media-icons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .media-icon {
+            color: rgba(255,255,255,0.7);
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .media-icon:hover {
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Promo Slider Styles */
+        .promo-slider {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .promo-slide {
+            min-width: 100%;
+            height: auto;
+        }
+
+        .promo-slide img {
+            width: 100%;
+            display: block;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slider-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .social-link {
+            color: white;
+            font-size: 20px;
+            transition: transform 0.3s, color 0.3s;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+            color: #ff6b6b;
+        }
+
+        footer {
+            margin-top: auto;
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.7;
+            padding: 15px 0;
+            width: 100%;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+
+    <!-- Header with Logo and Live Indicator -->
+    <div class="header">
+        <img class="logo" src="https://www.dropbox.com/scl/fi/niwoud1t7ev5xnh87awr3/image_search_1751076416339.gif?rlkey=krpmn6a2gag89es7qpcfvolr4&amp;st=57vyagem&amp;dl=1">
+        <div class="live-indicator">
+            <div class="blink-light"></div>
+            <span>LIVE</span>
+        </div>
+    </div>
+
+    <!-- Compact Player with Centered Radio Logo -->
+    <div class="player-container">
+        <div class="player-controls">
+            <div class="radio-logo-btn" id="radioLogoBtn">
+                <img src="https://www.dropbox.com/scl/fi/8jhmun32uzj5qc9nirzpo/image_search_1751078449025.gif?rlkey=9as37czeplkdh401p8rtyik8r&amp;st=bh7ssxam&amp;dl=1" alt="Radio Icon">
+            </div>
+            <div class="station-info">98.7 MHz • Streaming Online</div>
+        </div>
+        <div class="media-icons">
+            <i class="fas fa-music media-icon" title="Now Playing"></i>
+            <i class="fas fa-volume-up media-icon" title="Volume"></i>
+            <i class="fas fa-share-alt media-icon" title="Share"></i>
+        </div>
+    </div>
+
+    <!-- Promo Slider -->
+    <div class="promo-slider">
+        <div class="slider-track" id="sliderTrack">
+            <div class="promo-slide">
+                <img src="https://www.dropbox.com/scl/fi/0b1ib0xw7qps41w6jvzg2/Green-Golf-Country-Club-Facebook-Post_1753397844690.png?rlkey=v0dqvllemipejy2aaxvpeobvi&amp;st=m5zckkgy&amp;dl=1" alt="Adequate FM Promo 1">
+            </div>
+            <div class="promo-slide">
+                <img src="https://www.dropbox.com/scl/fi/umnmpgh00p0i23h3nicbx/Green-Golf-Country-Club-Facebook-Post_1753397593165.png?rlkey=k1m3gku2gjfavfz19j0q1aott&amp;st=8abrmzrm&amp;dl=1" alt="Adequate FM Promo 2">
+            </div>
+            <div class="promo-slide">
+                <img src="https://www.dropbox.com/scl/fi/5k5db4345fsr2kxe112n8/Green-Golf-Country-Club-Facebook-Post_1753397741097.png?rlkey=gzva18mb5xz2to5ola64d6taq&amp;st=rorw87f9&amp;dl=1" alt="Adequate FM Promo 3">
+            </div>
+        </div>
+        <div class="slider-dots" id="sliderDots">
+            <div class="slider-dot active" data-index="0"></div>
+            <div class="slider-dot" data-index="1"></div>
+            <div class="slider-dot" data-index="2"></div>
+        </div>
+    </div>
+
+    <!-- Social Media Links -->
+    <div class="social-links">
+        <a href="https://www.facebook.com/share/16hdNf7NFC" class="social-link" target="_blank" aria-label="Facebook">
+            <i class="fab fa-facebook"></i>
+        </a>
+        <a href="https://t.me/+lvpQZcY_o483MmY0" class="social-link" target="_blank" aria-label="Telegram">
+            <i class="fab fa-telegram"></i>
+        </a>
+        <a href="https://instagram.com" class="social-link" target="_blank" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://youtube.com/@amc_production-q8u?si=64ZG_-oRyJaSsmyT" class="social-link" target="_blank" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+        </a>
+        <a href="https://tiktok.com" class="social-link" target="_blank" aria-label="TikTok">
+            <i class="fab fa-tiktok"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 Adequate FM. All rights reserved.<br>
+        <small>Streaming powered by Shoutcast</small>
+    </footer>
+
+    <!-- Hidden Audio Element -->
+    <audio id="radioStream" src="https://s2.free-shoutcast.com/stream/18098"></audio>
+
+    <script>
+        const audio = document.getElementById('radioStream');
+        const radioLogoBtn = document.getElementById('radioLogoBtn');
+        
+        // Play/Pause functionality
+        radioLogoBtn.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play()
+                    .then(() => {
+                        radioLogoBtn.classList.add('playing');
+                    })
+                    .catch(error => {
+                        console.error('Playback failed:', error);
+                        alert('Please click to start playback');
+                    });
+            } else {
+                audio.pause();
+                radioLogoBtn.classList.remove('playing');
+            }
+        });
+        
+        // Initialize audio on first interaction
+        document.addEventListener('click', function initAudio() {
+            audio.volume = 0.7;
+            document.removeEventListener('click', initAudio);
+        }, { once: true });
+
+        // Promo Slider Functionality
+        const sliderTrack = document.getElementById('sliderTrack');
+        const sliderDots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+        const slideCount = document.querySelectorAll('.promo-slide').length;
+        let slideInterval;
+
+        function updateSlider() {
+            sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update dots
+            sliderDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slideCount;
+            updateSlider();
+        }
+
+        function startSlider() {
+            slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+        }
+
+        // Click on dots to navigate
+        sliderDots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                currentSlide = parseInt(this.getAttribute('data-index'));
+                updateSlider();
+                resetSliderTimer();
+            });
+        });
+
+        function resetSliderTimer() {
+            clearInterval(slideInterval);
+            startSlider();
+        }
+
+        // Pause on hover
+        const promoSlider = document.querySelector('.promo-slider');
+        promoSlider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+        promoSlider.addEventListener('mouseleave', startSlider);
+
+        // Start the slider
+        startSlider();
+    </script>
+
+<script src="./script.js"></script></body></html>
